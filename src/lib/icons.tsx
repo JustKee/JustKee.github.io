@@ -24,6 +24,7 @@ import {
   Smartphone,
   Terminal,
   Twitter,
+  Instagram,
   Type,
   type LucideIcon,
 } from 'lucide-react';
@@ -54,6 +55,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Smartphone,
   Terminal,
   Twitter,
+  Instagram,
   Type,
 };
 
@@ -84,6 +86,7 @@ export const SOCIAL_ICON_OPTIONS = [
   'Mail',
   'Globe',
   'Twitter',
+  'Instagram',
   'Send',
   'BookOpen',
   'Code2',
