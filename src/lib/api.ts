@@ -14,6 +14,15 @@ import type {
   SocialLink,
 } from '../types/portfolio';
 
+/**
+ * Static mode (GitHub Pages): there is no Express backend, so the public
+ * portfolio is read from a committed snapshot (public/data/portfolio.json),
+ * the contact form falls back to mailto:, and admin/export endpoints are
+ * disabled in the UI. Enabled by building with VITE_STATIC_MODE=true
+ * (see .github/workflows/deploy.yml). Local/full-stack runs are unchanged.
+ */
+export const isStaticMode = import.meta.env.VITE_STATIC_MODE === 'true';
+
 let csrfTokenCache = '';
 
 function readCookie(name: string): string {
@@ -95,7 +104,10 @@ async function requestJson<T>(
 // --- Public API ---
 
 export const publicApi = {
-  getPortfolio: () => requestJson<PortfolioData>('/api/portfolio'),
+  getPortfolio: () =>
+    isStaticMode
+      ? requestJson<PortfolioData>(`${import.meta.env.BASE_URL}data/portfolio.json`)
+      : requestJson<PortfolioData>('/api/portfolio'),
 
   submitContact: (data: {
     name: string;
@@ -110,9 +122,11 @@ export const publicApi = {
     }),
 
   checkSecretRoute: (pathname: string) =>
-    requestJson<{ isAdminRoute: boolean }>(
-      `/api/route-check?path=${encodeURIComponent(pathname)}`
-    ),
+    isStaticMode
+      ? Promise.resolve({ isAdminRoute: false })
+      : requestJson<{ isAdminRoute: boolean }>(
+          `/api/route-check?path=${encodeURIComponent(pathname)}`
+        ),
 
   downloadExport: async (format: 'pdf' | 'slides', lang: Lang): Promise<string> => {
     const res = await fetch(`/api/export/${format}?lang=${encodeURIComponent(lang)}`, {
