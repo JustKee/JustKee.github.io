@@ -1,0 +1,56 @@
+name: Deploy to GitHub Pages
+
+# Static-mode deploy for the user site https://justkee.github.io/
+# (repository must be named JustKee.github.io). The Express/MySQL backend
+# does not run on GitHub Pages: the build reads the committed snapshot in
+# public/data/portfolio.json instead of /api/portfolio, the contact form
+# falls back to mailto:, and admin/export UI is hidden.
+# One-time setup: Settings -> Pages -> Build and deployment -> Source:
+# "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # --ignore-scripts: the frontend build does not need the native
+      # better-sqlite3 binary (backend-only), so skip compiling it.
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+        env:
+          VITE_STATIC_MODE: 'true'
+          VITE_BASE_PATH: /
+      # SPA fallback so refreshes on non-root paths still load the app.
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
