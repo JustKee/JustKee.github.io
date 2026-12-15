@@ -122,3 +122,29 @@ npm run lint                # Cek TypeScript tanpa build
 ├── data/                    # Database SQLite & cache export (di-gitignore)
 └── .env.example             # Template konfigurasi MySQL Laragon/XAMPP
 ```
+
+---
+
+## Deploy Statis ke GitHub Pages (justkee.github.io)
+
+Repo ini juga bisa di-deploy sebagai situs statis ke GitHub Pages lewat
+`.github/workflows/deploy.yml`. Syaratnya nama repo harus persis
+`JustKee.github.io` (user site), lalu di **Settings → Pages → Build and
+deployment → Source** pilih **GitHub Actions**. Setiap push ke `main`
+akan build dan deploy otomatis ke https://justkee.github.io/.
+
+Mode statis (`VITE_STATIC_MODE=true` saat build) berbeda dari mode
+full-stack lokal:
+
+- Data portofolio dibaca dari snapshot `public/data/portfolio.json`,
+  bukan `/api/portfolio`. Untuk memperbarui konten, edit file JSON itu
+  (atau ekspor ulang dari CMS lokal) lalu push.
+- Form kontak membuka aplikasi email pengunjung (`mailto:`), karena
+  tidak ada backend untuk menyimpan pesan.
+- Dashboard admin dan export PDF/PPTX disembunyikan (butuh backend
+  Express + database); jalankan mode full-stack lokal untuk memakainya.
+- Tombol download CV hanya muncul jika `cv_files` di snapshot diisi dan
+  file PDF-nya ditaruh di `public/` (mis. `public/cv.pdf`).
+
+Menjalankan mode statis di lokal untuk pratinjau:
+`VITE_STATIC_MODE=true npm run build && npm run preview`.

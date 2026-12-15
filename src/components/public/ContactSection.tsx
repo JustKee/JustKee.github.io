@@ -1,6 +1,6 @@
 import { ArrowUpRight, Download, Send } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { publicApi } from '../../lib/api';
+import { isStaticMode, publicApi } from '../../lib/api';
 import { useI18n } from '../../lib/i18n';
 import { getLucideIcon } from '../../lib/icons';
 import { isExternalUrl, safeUrl } from '../../lib/url';
@@ -52,6 +52,24 @@ export function ContactSection({
       setFeedback({
         type: 'success',
         message: 'Preview mode — messages submit from the live public page.',
+      });
+      return;
+    }
+
+    if (isStaticMode) {
+      // No backend on GitHub Pages: hand the message to the visitor's
+      // mail client, addressed to the profile email.
+      const mailSubject = subject.trim() || `Portfolio contact from ${name.trim()}`;
+      const mailBody = `${body.trim()}\n\n— ${name.trim()} (${email.trim()})`;
+      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
+        mailSubject
+      )}&body=${encodeURIComponent(mailBody)}`;
+      setFeedback({
+        type: 'success',
+        message:
+          lang === 'id'
+            ? 'Aplikasi email kamu akan terbuka untuk mengirim pesan ini.'
+            : 'Your mail app should open to send this message.',
       });
       return;
     }
