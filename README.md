@@ -137,8 +137,14 @@ Mode statis (`VITE_STATIC_MODE=true` saat build) berbeda dari mode
 full-stack lokal:
 
 - Data portofolio dibaca dari snapshot `public/data/portfolio.json`,
-  bukan `/api/portfolio`. Untuk memperbarui konten, edit file JSON itu
-  (atau ekspor ulang dari CMS lokal) lalu push.
+  bukan `/api/portfolio`. Admin page hanya bekerja di server lokal
+  (Laragon/MySQL), jadi alur sinkronisasinya: edit konten di admin
+  lokal → `npm run dev` tetap menyala → jalankan
+  `npm run export:static` (menulis ulang snapshot dari
+  `GET /api/portfolio` dan menyalin gambar `/uploads/*` ke
+  `public/uploads/`) → commit + push. GitHub Actions deploy ulang
+  otomatis. Ekspor SQL dari phpMyAdmin tidak perlu dan tidak bisa
+  langsung dipakai situs statis.
 - Form kontak membuka aplikasi email pengunjung (`mailto:`), karena
   tidak ada backend untuk menyimpan pesan.
 - Dashboard admin dan export PDF/PPTX disembunyikan (butuh backend
