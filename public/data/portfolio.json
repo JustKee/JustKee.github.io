@@ -1,490 +1,191 @@
 {
-    "certifications": [
-        {
-            "credential_id": "",
-            "credential_url": "",
-            "id": 1,
-            "issue_date": "",
-            "issuer": "BNSP",
-            "notes": {
-                "en": "National professional certification (Badan Nasional Sertifikasi Profesi).",
-                "id": "Sertifikasi profesi nasional (Badan Nasional Sertifikasi Profesi)."
-            },
-            "sort_order": 0,
-            "title": {
-                "en": "Associate Software Developer",
-                "id": "Associate Software Developer"
-            }
-        }
-    ],
-    "cv_files": {
-        "en": null,
-        "id": null
+  "profile": {
+    "id": 1,
+    "name": "Rizki Ramdani",
+    "headline": {
+      "en": "Fresh Graduate · Junior Software Developer · Cybersecurity and DevOps Enthusiast",
+      "id": "Fresh Graduate · Junior Software Developer · Cybersecurity and DevOps Enthusiast"
     },
-    "experiences": [
-        {
-            "description": {
-                "en": "Built the MEDALI System, a web-based aircraft maintenance management application for rotary-wing and fixed-wing catalogues, schedules, and maintenance planning.",
-                "id": "Membangun MEDALI System, aplikasi web manajemen perawatan pesawat untuk katalog rotary-wing dan fixed-wing, jadwal, dan perencanaan perawatan."
-            },
-            "end_date": {
-                "en": "2026",
-                "id": "2026"
-            },
-            "id": 1,
-            "location": "Bandung, Indonesia",
-            "organization": "PT Dirgantara Indonesia \u2014 Maintenance Engineering Division (MS-2000)",
-            "role": {
-                "en": "Full-Stack Developer Intern",
-                "id": "Magang Full-Stack Developer"
-            },
-            "sort_order": 0,
-            "start_date": "2025",
-            "type": "experience"
-        },
-        {
-            "description": {
-                "en": "Built a web application for student achievement registration and management.",
-                "id": "Membangun aplikasi web pendaftaran dan pengelolaan prestasi mahasiswa."
-            },
-            "end_date": {
-                "en": "2025",
-                "id": "2025"
-            },
-            "id": 2,
-            "location": "Bandung, Indonesia",
-            "organization": "Biro P3MM, Universitas Langlangbuana",
-            "role": {
-                "en": "Front-End Developer Intern (Kerja Praktik)",
-                "id": "Magang Front-End Developer (Kerja Praktik)"
-            },
-            "sort_order": 1,
-            "start_date": "2025",
-            "type": "experience"
-        },
-        {
-            "description": {
-                "en": "GPA 3.63 / 4.00, Cum Laude. Secretary General of HMJIF (2024\u20132025) and Secretary of UKM Badminton UNLA (2025\u20132026).",
-                "id": "IPK 3,63 / 4,00, Cum Laude. Sekretaris Jenderal HMJIF (2024\u20132025) dan Sekretaris UKM Badminton UNLA (2025\u20132026)."
-            },
-            "end_date": {
-                "en": "2026",
-                "id": "2026"
-            },
-            "id": 3,
-            "location": "Bandung, Indonesia",
-            "organization": "Universitas Langlangbuana (UNLA)",
-            "role": {
-                "en": "B.Sc. in Informatics Engineering (S1 Teknik Informatika)",
-                "id": "S1 Teknik Informatika"
-            },
-            "sort_order": 2,
-            "start_date": "2022",
-            "type": "education"
-        }
-    ],
-    "last_published_at": "2026-12-15T00:00:00.000Z",
-    "profile": {
-        "availability": {
-            "en": "Open to full-time roles",
-            "id": "Terbuka untuk posisi full-time"
-        },
-        "bio": {
-            "en": "During a full-stack internship at PT Dirgantara Indonesia (Maintenance Engineering Division, MS-2000), I built the MEDALI System, a web-based aircraft maintenance management application covering rotary-wing and fixed-wing catalogues, maintenance schedules, and planning. Earlier, at Biro P3MM Universitas Langlangbuana, I built a web application for student achievement registration and management.",
-            "id": "Selama magang full-stack di PT Dirgantara Indonesia (Maintenance Engineering Division, MS-2000), saya membangun MEDALI System, aplikasi web manajemen perawatan pesawat yang mencakup katalog rotary-wing dan fixed-wing, jadwal perawatan, dan perencanaan. Sebelumnya, di Biro P3MM Universitas Langlangbuana, saya membangun aplikasi web pendaftaran dan pengelolaan prestasi mahasiswa."
-        },
-        "email": "rizkiramdanni222@gmail.com",
-        "headline": {
-            "en": "Full-Stack Developer \u00b7 Cyber Security \u00b7 Fresh Graduate",
-            "id": "Full-Stack Developer \u00b7 Cyber Security \u00b7 Fresh Graduate"
-        },
-        "id": 1,
-        "location": "Bandung, Indonesia",
-        "name": "Rizki Ramdani",
-        "photo_url": "https://github.com/JustKee.png?size=800",
-        "projects_shipped": "6+",
-        "secondary_bio": {
-            "en": "I hold a BNSP Associate Software Developer certification and practise web security (OWASP Top 10, vulnerability analysis) on authorized targets only, verifying every finding with a proof of concept before reporting it. I also ship public, reproducible systems \u2014 including a GitHub-compatible git forge in a single Node process.",
-            "id": "Saya memegang sertifikasi BNSP Associate Software Developer dan mempraktikkan keamanan web (OWASP Top 10, analisis kerentanan) hanya pada target berizin, dengan verifikasi proof of concept sebelum temuan apa pun dilaporkan. Saya juga merilis sistem publik yang reproducible \u2014 termasuk git forge kompatibel GitHub dalam satu proses Node."
-        },
-        "tagline": {
-            "en": "Informatics Engineering graduate (UNLA, GPA 3.63, Cum Laude) building practical web systems with React, Node.js, PHP, MySQL, and PostgreSQL \u2014 and testing them like an attacker would.",
-            "id": "Lulusan Teknik Informatika UNLA (IPK 3,63, Cum Laude) yang membangun sistem web fungsional dengan React, Node.js, PHP, MySQL, dan PostgreSQL \u2014 lalu mengujinya dari sudut pandang penyerang."
-        },
-        "years_experience": "3.63 / 4.00"
+    "tagline": {
+      "en": "Informatics Engineering graduate building clean, fast, and practical web applications with React, Node.js, and MySQL.",
+      "id": "Lulusan Teknik Informatika yang membangun aplikasi web rapi, cepat, dan fungsional dengan React, Node.js, dan MySQL."
     },
-    "projects": [
-        {
-            "category": {
-                "en": "Systems",
-                "id": "Sistem"
-            },
-            "description": {
-                "en": "Built with zero runtime dependencies: own git object store, upload-pack/receive-pack, REST and GraphQL APIs, and an MCP server in a single process. Local conformance suite: 120/120 checks, 971/1000 overall.",
-                "id": "Dibangun tanpa dependensi runtime: object store git sendiri, upload-pack/receive-pack, API REST dan GraphQL, serta server MCP dalam satu proses. Suite konformansi lokal: 120/120 pemeriksaan, skor total 971/1000."
-            },
-            "featured": true,
-            "id": 1,
-            "live_url": "",
-            "repo_url": "https://github.com/KangGalon26/git-forge",
-            "sort_order": 0,
-            "summary": {
-                "en": "A stdlib-only Node.js git forge serving git smart HTTP, REST v3, GraphQL, and MCP from its own git object store.",
-                "id": "Git forge Node.js stdlib-only yang melayani git smart HTTP, REST v3, GraphQL, dan MCP dari object store git buatannya sendiri."
-            },
-            "tech_tags": [
-                "Node.js",
-                "Git",
-                "GraphQL",
-                "MCP"
-            ],
-            "thumbnail_url": "",
-            "title": {
-                "en": "git-forge \u2014 GitHub-compatible git forge in one Node process",
-                "id": "git-forge \u2014 Git forge kompatibel GitHub dalam satu proses Node"
-            },
-            "year": "2026"
-        },
-        {
-            "category": {
-                "en": "Internship",
-                "id": "Magang"
-            },
-            "description": {
-                "en": "Maintenance Engineering Division (MS-2000) system covering rotary-wing and fixed-wing catalogues, maintenance schedules, and maintenance planning.",
-                "id": "Sistem untuk Maintenance Engineering Division (MS-2000) yang mencakup katalog rotary-wing dan fixed-wing, jadwal perawatan, dan perencanaan perawatan."
-            },
-            "featured": true,
-            "id": 2,
-            "live_url": "",
-            "repo_url": "",
-            "sort_order": 1,
-            "summary": {
-                "en": "Web-based aircraft maintenance management application built during a full-stack internship at PT Dirgantara Indonesia.",
-                "id": "Aplikasi web manajemen perawatan pesawat yang dibangun selama magang full-stack di PT Dirgantara Indonesia."
-            },
-            "tech_tags": [
-                "Full-Stack",
-                "Web Application"
-            ],
-            "thumbnail_url": "",
-            "title": {
-                "en": "MEDALI System \u2014 Aircraft Maintenance Management",
-                "id": "MEDALI System \u2014 Manajemen Perawatan Pesawat"
-            },
-            "year": "2025\u20132026"
-        },
-        {
-            "category": {
-                "en": "Data",
-                "id": "Data"
-            },
-            "description": {
-                "en": "Implied value model from TVL, category multiples, growth, maturity, and chain reach; outputs board.json, dossier.json, and a no-network static dashboard.",
-                "id": "Model nilai implisit dari TVL, kelipatan kategori, pertumbuhan, kematangan, dan jangkauan chain; menghasilkan board.json, dossier.json, dan dashboard statis tanpa jaringan."
-            },
-            "featured": true,
-            "id": 3,
-            "live_url": "",
-            "repo_url": "https://github.com/KangGalon26/token-radar",
-            "sort_order": 2,
-            "summary": {
-                "en": "Node 22 engine ranking 178 pre-token protocols by implied value, with a static dashboard.",
-                "id": "Engine Node 22 yang mengurutkan 178 protokol pre-token berdasarkan nilai implisit, dilengkapi dashboard statis."
-            },
-            "tech_tags": [
-                "Node.js",
-                "Data Analysis"
-            ],
-            "thumbnail_url": "",
-            "title": {
-                "en": "token-radar \u2014 Pre-token Protocols Ranked by Implied Value",
-                "id": "token-radar \u2014 Protokol Pre-token Diurutkan dari Nilai Implisit"
-            },
-            "year": "2026"
-        },
-        {
-            "category": {
-                "en": "Internship",
-                "id": "Magang"
-            },
-            "description": {
-                "en": "Registration and management flows for student achievements at the university bureau responsible for student development and quality assurance.",
-                "id": "Alur pendaftaran dan pengelolaan prestasi mahasiswa untuk biro universitas yang menangani pengembangan mahasiswa dan penjaminan mutu."
-            },
-            "featured": false,
-            "id": 4,
-            "live_url": "",
-            "repo_url": "",
-            "sort_order": 3,
-            "summary": {
-                "en": "Web application for student achievement registration and management, built during a front-end internship at Biro P3MM, Universitas Langlangbuana.",
-                "id": "Aplikasi web pendaftaran dan pengelolaan prestasi mahasiswa, dibangun selama magang front-end di Biro P3MM, Universitas Langlangbuana."
-            },
-            "tech_tags": [
-                "Front-End",
-                "Web Application"
-            ],
-            "thumbnail_url": "",
-            "title": {
-                "en": "Student Achievement System \u2014 Biro P3MM UNLA",
-                "id": "Sistem Prestasi Mahasiswa \u2014 Biro P3MM UNLA"
-            },
-            "year": "2025"
-        },
-        {
-            "category": {
-                "en": "Web",
-                "id": "Web"
-            },
-            "description": {
-                "en": "React + Vite portfolio with owner-only content management persisted client-side and one-click PDF slide export.",
-                "id": "Portofolio React + Vite dengan pengelolaan konten khusus pemilik yang tersimpan di sisi klien dan ekspor slide PDF satu klik."
-            },
-            "featured": false,
-            "id": 5,
-            "live_url": "",
-            "repo_url": "https://github.com/KangGalon26/portfolio-rizki-ramdani",
-            "sort_order": 4,
-            "summary": {
-                "en": "Public React portfolio with a hidden owner login for CRUD and PDF slide-deck export.",
-                "id": "Portofolio React publik dengan login pemilik tersembunyi untuk CRUD dan ekspor slide deck PDF."
-            },
-            "tech_tags": [
-                "React",
-                "Vite"
-            ],
-            "thumbnail_url": "",
-            "title": {
-                "en": "Portfolio Website \u2014 React",
-                "id": "Website Portofolio \u2014 React"
-            },
-            "year": "2026"
-        }
-    ],
-    "sections": [
-        {
-            "id": "hero",
-            "label": {
-                "en": "Home",
-                "id": "Beranda"
-            },
-            "sort_order": 0,
-            "visible": true
-        },
-        {
-            "id": "about",
-            "label": {
-                "en": "About",
-                "id": "Tentang"
-            },
-            "sort_order": 1,
-            "visible": true
-        },
-        {
-            "id": "projects",
-            "label": {
-                "en": "Projects",
-                "id": "Proyek"
-            },
-            "sort_order": 2,
-            "visible": true
-        },
-        {
-            "id": "skills",
-            "label": {
-                "en": "Skills",
-                "id": "Keahlian"
-            },
-            "sort_order": 3,
-            "visible": true
-        },
-        {
-            "id": "experience",
-            "label": {
-                "en": "Education & Exp",
-                "id": "Pendidikan & Pengalaman"
-            },
-            "sort_order": 4,
-            "visible": true
-        },
-        {
-            "id": "certifications",
-            "label": {
-                "en": "Certificates",
-                "id": "Sertifikat"
-            },
-            "sort_order": 5,
-            "visible": true
-        },
-        {
-            "id": "contact",
-            "label": {
-                "en": "Contact",
-                "id": "Kontak"
-            },
-            "sort_order": 6,
-            "visible": true
-        }
-    ],
-    "seo": {
-        "description": {
-            "en": "Portfolio of Rizki Ramdani, Informatics Engineering fresh graduate from Universitas Langlangbuana (GPA 3.63, Cum Laude): full-stack development, the MEDALI aircraft-maintenance system at PT Dirgantara Indonesia, and web security practice.",
-            "id": "Portofolio Rizki Ramdani, fresh graduate Teknik Informatika Universitas Langlangbuana (IPK 3,63, Cum Laude): pengembangan full-stack, MEDALI System di PT Dirgantara Indonesia, dan praktik keamanan web."
-        },
-        "id": 1,
-        "og_image_url": "https://github.com/JustKee.png?size=800",
-        "title": {
-            "en": "Rizki Ramdani \u2014 Full-Stack Developer & Cyber Security",
-            "id": "Rizki Ramdani \u2014 Full-Stack Developer & Cyber Security"
-        }
+    "bio": {
+      "en": "I recently graduated with a B.Sc. in Informatics Engineering (2026), focusing on modern web development and relational databases. Through my final thesis, internship, and campus organization projects, I enjoy turning everyday problems into simple, maintainable interfaces and clean REST APIs.",
+      "id": "Saya baru lulus dari jurusan Teknik Informatika (2026) dengan fokus pada pengembangan web modern dan basis data relasional. Melalui skripsi, magang, dan proyek organisasi kampus, saya terbiasa mengubah masalah sehari-hari menjadi antarmuka yang sederhana dan REST API yang rapi."
     },
-    "skills": [
-        {
-            "category": {
-                "en": "Frontend",
-                "id": "Frontend"
-            },
-            "icon": "Layers",
-            "id": 1,
-            "level": {
-                "en": "Core",
-                "id": "Utama"
-            },
-            "name": "React.js & TypeScript",
-            "sort_order": 0
-        },
-        {
-            "category": {
-                "en": "Backend",
-                "id": "Backend"
-            },
-            "icon": "Server",
-            "id": 2,
-            "level": {
-                "en": "Core",
-                "id": "Utama"
-            },
-            "name": "JavaScript / Node.js",
-            "sort_order": 1
-        },
-        {
-            "category": {
-                "en": "Backend",
-                "id": "Backend"
-            },
-            "icon": "Code2",
-            "id": 3,
-            "level": {
-                "en": "Core",
-                "id": "Utama"
-            },
-            "name": "PHP",
-            "sort_order": 2
-        },
-        {
-            "category": {
-                "en": "Database",
-                "id": "Database"
-            },
-            "icon": "Database",
-            "id": 4,
-            "level": {
-                "en": "Core",
-                "id": "Utama"
-            },
-            "name": "MySQL & PostgreSQL",
-            "sort_order": 3
-        },
-        {
-            "category": {
-                "en": "Backend",
-                "id": "Backend"
-            },
-            "icon": "Cpu",
-            "id": 5,
-            "level": {
-                "en": "Intermediate",
-                "id": "Menengah"
-            },
-            "name": "REST & GraphQL APIs",
-            "sort_order": 4
-        },
-        {
-            "category": {
-                "en": "Cyber Security",
-                "id": "Cyber Security"
-            },
-            "icon": "ShieldCheck",
-            "id": 6,
-            "level": {
-                "en": "Core",
-                "id": "Utama"
-            },
-            "name": "OWASP Top 10 & Vulnerability Analysis",
-            "sort_order": 5
-        },
-        {
-            "category": {
-                "en": "Languages",
-                "id": "Bahasa Pemrograman"
-            },
-            "icon": "Terminal",
-            "id": 7,
-            "level": {
-                "en": "Intermediate",
-                "id": "Menengah"
-            },
-            "name": "Python",
-            "sort_order": 6
-        },
-        {
-            "category": {
-                "en": "Tools",
-                "id": "Tools"
-            },
-            "icon": "GitBranch",
-            "id": 8,
-            "level": {
-                "en": "Core",
-                "id": "Utama"
-            },
-            "name": "Git & GitHub",
-            "sort_order": 7
-        }
-    ],
-    "social_links": [
-        {
-            "icon": "Github",
-            "id": 1,
-            "label": "@KangGalon26",
-            "platform": "GitHub",
-            "sort_order": 0,
-            "url": "https://github.com/KangGalon26"
-        },
-        {
-            "icon": "Github",
-            "id": 2,
-            "label": "@JustKee",
-            "platform": "GitHub",
-            "sort_order": 1,
-            "url": "https://github.com/JustKee"
-        },
-        {
-            "icon": "Linkedin",
-            "id": 3,
-            "label": "in/rizki-ramdani-4a4aaa374",
-            "platform": "LinkedIn",
-            "sort_order": 2,
-            "url": "https://www.linkedin.com/in/rizki-ramdani-4a4aaa374"
-        },
-        {
-            "icon": "Mail",
-            "id": 4,
-            "label": "rizkiramdanni222@gmail.com",
-            "platform": "Email",
-            "sort_order": 3,
-            "url": "mailto:rizkiramdanni222@gmail.com"
-        }
-    ]
+    "secondary_bio": {
+      "en": "I am eager to join an engineering team where I can contribute from day one, learn good code review habits, and grow across frontend and backend fundamentals.",
+      "id": "Saya siap bergabung dengan tim engineering untuk berkontribusi sejak hari pertama, belajar praktik code review yang baik, serta berkembang di fondasi frontend dan backend."
+    },
+    "location": "Bandung, Indonesia",
+    "email": "rizkiramdanni222@gmail.com",
+    "availability": {
+      "en": "Open to full-time, internship & freelance roles",
+      "id": "Terbuka untuk posisi full-time, magang & freelance"
+    },
+    "years_experience": "3.63 / 4.0",
+    "projects_shipped": "6",
+    "photo_url": "/uploads/img-7b4e5b49-947b-42dc-ada1-5bf38b72bdcc.jpg",
+    "updated_at": "2026-12-13T04:57:43.523Z"
+  },
+  "seo": {
+    "id": 1,
+    "title": {
+      "en": "Rizki Ramdani Portofolio — Junior Software Developer",
+      "id": "Rizki Ramdani Portofolio — Junior Software Developer"
+    },
+    "description": {
+      "en": "Fresh graduate portfolio of Rizki Ramdani showcasing web projects, technical skills, internship experience, and education.",
+      "id": "Portofolio fresh graduate Rizki Ramdani berisi proyek web, keahlian teknis, pengalaman magang, dan pendidikan."
+    },
+    "og_image_url": "/src/assets/images/project_ledger_1796464730513.jpg",
+    "updated_at": "2026-12-13T05:25:46.871Z"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": {
+        "en": "Home",
+        "id": "Beranda"
+      },
+      "visible": true,
+      "sort_order": 0
+    },
+    {
+      "id": "about",
+      "label": {
+        "en": "About",
+        "id": "Tentang"
+      },
+      "visible": true,
+      "sort_order": 1
+    },
+    {
+      "id": "projects",
+      "label": {
+        "en": "Projects",
+        "id": "Proyek"
+      },
+      "visible": true,
+      "sort_order": 2
+    },
+    {
+      "id": "skills",
+      "label": {
+        "en": "Skills",
+        "id": "Keahlian"
+      },
+      "visible": true,
+      "sort_order": 3
+    },
+    {
+      "id": "experience",
+      "label": {
+        "en": "Education & Exp",
+        "id": "Pendidikan & Pengalaman"
+      },
+      "visible": true,
+      "sort_order": 4
+    },
+    {
+      "id": "certifications",
+      "label": {
+        "en": "Certificates",
+        "id": "Sertifikat"
+      },
+      "visible": true,
+      "sort_order": 5
+    },
+    {
+      "id": "contact",
+      "label": {
+        "en": "Contact",
+        "id": "Kontak"
+      },
+      "visible": true,
+      "sort_order": 6
+    }
+  ],
+  "skills": [],
+  "projects": [],
+  "experiences": [
+    {
+      "id": 1,
+      "type": "education",
+      "role": {
+        "en": "Informatics Engineering",
+        "id": "Teknik Informatika"
+      },
+      "organization": "Universitas Langlangbuana",
+      "location": "Bandung, Indonesia",
+      "start_date": "2022",
+      "end_date": {
+        "en": "2026",
+        "id": "2026"
+      },
+      "description": {
+        "en": "",
+        "id": ""
+      },
+      "sort_order": 0
+    }
+  ],
+  "certifications": [
+    {
+      "id": 1,
+      "title": {
+        "en": "Software Development Associate by BNSP",
+        "id": "Pemrogram Muda oleh BNSP"
+      },
+      "issuer": "Lembaga Sertifikasi Profesi Universitas Langlangbuana",
+      "issue_date": "2026",
+      "credential_id": "62199 2513 0 0001024 2026",
+      "credential_url": "",
+      "notes": {
+        "en": "",
+        "id": ""
+      },
+      "sort_order": 0
+    }
+  ],
+  "social_links": [
+    {
+      "id": 1,
+      "platform": "LinkedIn",
+      "label": "linkedin.com/Rizki Ramdani",
+      "url": "https://www.linkedin.com/in/rizki-ramdani-4a4aaa37",
+      "icon": "Linkedin",
+      "sort_order": 0
+    },
+    {
+      "id": 2,
+      "platform": "Github",
+      "label": "github.com/JustKee",
+      "url": "https://github.com/JustKee",
+      "icon": "Github",
+      "sort_order": 1
+    },
+    {
+      "id": 3,
+      "platform": "Email",
+      "label": "rizkiramdanni222@gmail.com",
+      "url": "mailto:rizkiramdanni222@gmail.com",
+      "icon": "Mail",
+      "sort_order": 2
+    },
+    {
+      "id": 4,
+      "platform": "Instagram",
+      "label": "@_.rzkirmdn._",
+      "url": "https://www.instagram.com/_.rzkirmdn._/",
+      "icon": "Instagram",
+      "sort_order": 3
+    }
+  ],
+  "cv_files": {
+    "en": null,
+    "id": null
+  },
+  "last_published_at": "2026-12-16T00:57:17.189Z"
 }
