@@ -142,7 +142,7 @@ export function sanitizeFileSlug(name: string): string {
 
 function getCachePath(format: 'pdf' | 'pptx', lang: Lang): string {
   fs.mkdirSync(config.exportCacheDir, { recursive: true });
-  const filename = `portfolio-${lang}.${format}`;
+  const filename = `portfolio-v3-${lang}.${format}`;
   const target = path.resolve(config.exportCacheDir, filename);
   if (!target.startsWith(config.exportCacheDir + path.sep)) {
     throw new Error('Invalid cache path.');
@@ -152,6 +152,24 @@ function getCachePath(format: 'pdf' | 'pptx', lang: Lang): string {
 
 function isSafeHttpOrMailto(url?: string): boolean {
   return Boolean(url && /^(https?:\/\/|mailto:)/i.test(url.trim()));
+}
+
+/**
+ * Slides have fixed-size text boxes and pptxgenjs does not shrink or clip
+ * overflowing text, so long CMS copy must be shortened before it is placed.
+ * Truncates at a word boundary and marks the cut with an ellipsis.
+ */
+function truncateText(text: string, maxChars: number): string {
+  const clean = (text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxChars) return clean;
+  const cut = clean.slice(0, maxChars);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > maxChars * 0.6 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
+}
+
+/** First paragraph only — case studies are multi-paragraph, slides are not. */
+function firstParagraph(text: string): string {
+  return (text || '').split(/\n\s*\n/)[0] || '';
 }
 
 export async function getOrBuildPortfolioPdf(
@@ -352,7 +370,7 @@ function buildPdfBuffer(snapshot: ExportPortfolioSnapshot, lang: Lang): Promise<
             doc.moveTo(x, rowY + 14).lineTo(x + colW, rowY + 14).lineWidth(0.5).strokeColor(RULE).stroke();
             let iy = rowY + 20;
             for (const item of items) {
-              doc.font('Helvetica').fontSize(9.5).fillColor(BLACK).text(item.name, x, iy, { width: colW - 70 });
+              doc.font('Helvetica').fontSize(9.5).fillColor(BLACK).text(item.name, x, iy, { width: colW - 70, height: 14, ellipsis: true });
               if (item.level) {
                 doc
                   .font('Helvetica')
@@ -536,7 +554,7 @@ function buildPdfBuffer(snapshot: ExportPortfolioSnapshot, lang: Lang): Promise<
             .fontSize(8.8)
             .fillColor(GRAY)
             .text(
-              `${cert.issuer}${cert.credential_id ? `  ·  ID: ${cert.credential_id}` : ''}`,
+              cert.issuer,
               left,
               doc.y + 1
             );
@@ -600,11 +618,16 @@ function buildPdfBuffer(snapshot: ExportPortfolioSnapshot, lang: Lang): Promise<
     const range = doc.bufferedPageRange();
     for (let i = range.start; i < range.start + range.count; i++) {
       doc.switchToPage(i);
+      // Header/footer sit outside the content margins; without this,
+      // PDFKit treats footer text below the bottom margin as overflow
+      // and appends a blank page for every stamped page.
+      doc.page.margins.top = 0;
+      doc.page.margins.bottom = 0;
       doc
         .font('Helvetica-Bold')
         .fontSize(7.5)
         .fillColor(GRAY)
-        .text(snapshot.profile.name.toUpperCase(), left, 24, { characterSpacing: 1.2 });
+        .text(snapshot.profile.name.toUpperCase(), left, 24, { characterSpacing: 1.2, lineBreak: false });
       doc
         .font('Helvetica')
         .fontSize(7.5)
@@ -613,6 +636,7 @@ function buildPdfBuffer(snapshot: ExportPortfolioSnapshot, lang: Lang): Promise<
           width: contentWidth,
           align: 'right',
           characterSpacing: 1,
+          lineBreak: false,
         });
       doc.moveTo(left, 38).lineTo(left + contentWidth, 38).lineWidth(0.5).strokeColor(RULE).stroke();
 
@@ -622,7 +646,7 @@ function buildPdfBuffer(snapshot: ExportPortfolioSnapshot, lang: Lang): Promise<
         .font('Helvetica')
         .fontSize(7.5)
         .fillColor(GRAY)
-        .text(`${t.generated}: ${dateStr}`, left, footerY);
+        .text(`${t.generated}: ${dateStr}`, left, footerY, { lineBreak: false });
       doc
         .font('Helvetica-Bold')
         .fontSize(7.5)
@@ -630,6 +654,7 @@ function buildPdfBuffer(snapshot: ExportPortfolioSnapshot, lang: Lang): Promise<
         .text(`${t.page} ${i + 1} ${t.of} ${range.count}`, left, footerY, {
           width: contentWidth,
           align: 'right',
+          lineBreak: false,
         });
     }
 
@@ -739,7 +764,7 @@ async function buildPptxBuffer(
         line: { color: YELLOW, width: 0 },
       });
 
-      slide.addText(pickLocalized(snapshot.profile.headline, lang).toUpperCase(), {
+      slide.addText(truncateText(pickLocalized(snapshot.profile.headline, lang), 92).toUpperCase(), {
         x: 0.6,
         y: 1.2,
         w: 5.9,
@@ -765,7 +790,7 @@ async function buildPptxBuffer(
 
       const tagline = pickLocalized(snapshot.profile.tagline, lang);
       if (tagline) {
-        slide.addText(tagline, {
+        slide.addText(truncateText(tagline, 180), {
           x: 0.6,
           y: 3.1,
           w: 5.7,
@@ -871,13 +896,13 @@ async function buildPptxBuffer(
         }
       );
 
-      slide.addText(pickLocalized(snapshot.profile.bio, lang), {
+      slide.addText(truncateText(pickLocalized(snapshot.profile.bio, lang), 460), {
         x: 3.7,
         y: 1.0,
         w: 5.7,
         h: 2.0,
         fontFace: 'Arial',
-        fontSize: 15,
+        fontSize: 14,
         bold: false,
         color: BLACK,
         valign: 'top',
@@ -893,7 +918,7 @@ async function buildPptxBuffer(
           h: 0,
           line: { color: 'D4D4D4', width: 0.75 },
         });
-        slide.addText(bio2, {
+        slide.addText(truncateText(bio2, 360), {
           x: 3.7,
           y: 3.4,
           w: 5.7,
@@ -930,19 +955,21 @@ async function buildPptxBuffer(
         grouped.get(cat)!.push({ name: sk.name, level: pickLocalized(sk.level, lang) });
       }
 
-      const entries = Array.from(grouped.entries()).slice(0, 4);
-      const colW = entries.length > 2 ? 4.25 : 4.25;
+      const entries = Array.from(grouped.entries()).slice(0, 6);
+      const cols = entries.length > 4 ? 3 : 2;
+      const colW = cols === 3 ? 2.82 : 4.25;
+      const cardH = entries.length > 2 ? 1.58 : 2.6;
       entries.forEach(([cat, items], idx) => {
-        const col = idx % 2;
-        const row = Math.floor(idx / 2);
-        const x = 0.6 + col * 4.55;
-        const y = 1.55 + row * 1.75;
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const x = 0.6 + col * (colW + 0.17);
+        const y = 1.55 + row * (cardH + 0.18);
 
         slide.addShape(pptx.ShapeType.rect, {
           x,
           y,
           w: colW,
-          h: 1.55,
+          h: cardH,
           fill: { color: INK },
           line: { color: '2A2A2A', width: 0.75 },
         });
@@ -957,17 +984,17 @@ async function buildPptxBuffer(
           color: YELLOW,
           charSpacing: 1.2,
         });
-        const lines = items
-          .slice(0, 5)
-          .map((it) => (it.level ? `${it.name}  —  ${it.level}` : it.name))
-          .join('\n');
+        const lines = truncateText(
+          items.map((it) => (it.level ? `${it.name} (${it.level})` : it.name)).join('  ·  '),
+          cols === 3 ? 128 : 230
+        );
         slide.addText(lines, {
           x: x + 0.18,
           y: y + 0.42,
           w: colW - 0.36,
-          h: 1.05,
+          h: cardH - 0.52,
           fontFace: 'Arial',
-          fontSize: 10.5,
+          fontSize: 10,
           color: WHITE,
           valign: 'top',
           lineSpacingMultiple: 1.28,
@@ -1005,24 +1032,26 @@ async function buildPptxBuffer(
           }
         );
 
-        slide.addText(pickLocalized(project.title, lang), {
+        const projectTitle = pickLocalized(project.title, lang);
+        slide.addText(truncateText(projectTitle, 90), {
           x: 0.6,
-          y: 1.32,
+          y: 1.3,
           w: textW,
-          h: 0.65,
+          h: 0.82,
           fontFace: 'Arial',
-          fontSize: 26,
+          fontSize: projectTitle.length > 44 ? 21 : 26,
+          valign: 'top',
           bold: true,
           color: BLACK,
         });
 
-        slide.addText(pickLocalized(project.summary, lang), {
+        slide.addText(truncateText(pickLocalized(project.summary, lang), imgPath ? 170 : 240), {
           x: 0.6,
-          y: 2.05,
+          y: 2.18,
           w: textW,
-          h: 0.75,
+          h: 0.68,
           fontFace: 'Arial',
-          fontSize: 12,
+          fontSize: 11.5,
           bold: true,
           color: BLACK,
           valign: 'top',
@@ -1030,11 +1059,11 @@ async function buildPptxBuffer(
 
         const desc = pickLocalized(project.description, lang);
         if (desc) {
-          slide.addText(desc, {
+          slide.addText(truncateText(firstParagraph(desc), imgPath ? 300 : 460), {
             x: 0.6,
-            y: 2.85,
+            y: 2.94,
             w: textW,
-            h: 1.15,
+            h: 1.08,
             fontFace: 'Arial',
             fontSize: 10,
             color: '525252',
@@ -1044,7 +1073,7 @@ async function buildPptxBuffer(
         }
 
         if (project.tech_tags.length > 0) {
-          slide.addText(project.tech_tags.join('  ·  '), {
+          slide.addText(truncateText(project.tech_tags.join('  ·  '), imgPath ? 110 : 170), {
             x: 0.6,
             y: 4.18,
             w: textW,
@@ -1168,7 +1197,7 @@ async function buildPptxBuffer(
           fontSize: 8.5,
           color: '8A8A8A',
         });
-        slide.addText(pickLocalized(item.role, lang), {
+        slide.addText(truncateText(pickLocalized(item.role, lang), 52), {
           x: 0.6,
           y: y + 0.19,
           w: 4.2,
@@ -1189,7 +1218,7 @@ async function buildPptxBuffer(
         });
         const desc = pickLocalized(item.description, lang);
         if (desc) {
-          slide.addText(desc.slice(0, 140), {
+          slide.addText(truncateText(desc, 118), {
             x: 0.6,
             y: y + 0.65,
             w: 4.2,
@@ -1225,7 +1254,7 @@ async function buildPptxBuffer(
           fontSize: 8.5,
           color: '8A8A8A',
         });
-        slide.addText(pickLocalized(item.role, lang), {
+        slide.addText(truncateText(pickLocalized(item.role, lang), 64), {
           x: 5.2,
           y: y + 0.19,
           w: 4.2,
@@ -1307,7 +1336,7 @@ async function buildPptxBuffer(
         });
         const notes = pickLocalized(cert.notes, lang);
         if (notes) {
-          slide.addText(notes, {
+          slide.addText(truncateText(notes, 170), {
             x: x + 0.18,
             y: 3.1,
             w: cardW - 0.36,
@@ -1318,7 +1347,7 @@ async function buildPptxBuffer(
             valign: 'top',
           });
         }
-        slide.addText(cert.credential_id || '', {
+        slide.addText(isSafeHttpOrMailto(cert.credential_url) ? `${t.verify} ↗` : '', {
           x: x + 0.18,
           y: 4.18,
           w: cardW - 0.36,
