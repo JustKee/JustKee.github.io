@@ -20,8 +20,10 @@
  *
  * Images referenced as /uploads/<file> are copied from ./uploads/ to
  * public/uploads/ so they are committed and served by Pages at the
- * same URL. CV files stay private: cv_files is written as null, so
- * the download-CV button stays hidden in static mode.
+ * same URL. The public CV (public/CV-Rizki-Ramdani.pdf, no phone
+ * number) is served as a static file; cv_files points to it so the
+ * download-CV button shows in static mode. Private CV metadata from
+ * the local database is never published.
  *
  * Override the API origin with PORTFOLIO_API_URL if the dev server
  * runs elsewhere, e.g. PORTFOLIO_API_URL=http://localhost:3000
@@ -55,10 +57,11 @@ async function main() {
     process.exit(1);
   }
 
-  // Static mode has no /api/cv endpoint; keep CV buttons hidden and
-  // never publish private CV metadata.
+  // Static mode has no /api/cv endpoint; point cv_files at the public
+  // static CV instead and never publish private CV metadata.
   const hadCv = Boolean(data.cv_files?.en || data.cv_files?.id);
-  data.cv_files = { en: null, id: null };
+  const publicCv = (lang) => ({ lang, original_filename: 'CV-Rizki-Ramdani.pdf', size_bytes: 0, uploaded_at: new Date().toISOString() });
+  data.cv_files = { en: publicCv('en'), id: publicCv('id') };
   delete data.max_cv_size_mb;
   delete data.unread_messages;
   data.last_published_at = new Date().toISOString();
