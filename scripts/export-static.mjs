@@ -20,7 +20,7 @@
  *
  * Images referenced as /uploads/<file> are copied from ./uploads/ to
  * public/uploads/ so they are committed and served by Pages at the
- * same URL. The public CV (public/CV-Rizki-Ramdani.pdf, no phone
+ * same URL. The public CV (public/CV - Rizki Ramdani.pdf, no phone
  * number) is served as a static file; cv_files points to it so the
  * download-CV button shows in static mode. Private CV metadata from
  * the local database is never published.
@@ -60,7 +60,7 @@ async function main() {
   // Static mode has no /api/cv endpoint; point cv_files at the public
   // static CV instead and never publish private CV metadata.
   const hadCv = Boolean(data.cv_files?.en || data.cv_files?.id);
-  const publicCv = (lang) => ({ lang, original_filename: 'CV-Rizki-Ramdani.pdf', size_bytes: 0, uploaded_at: new Date().toISOString() });
+  const publicCv = (lang) => ({ lang, original_filename: 'CV - Rizki Ramdani.pdf', size_bytes: 0, uploaded_at: new Date().toISOString() });
   data.cv_files = { en: publicCv('en'), id: publicCv('id') };
   delete data.max_cv_size_mb;
   delete data.unread_messages;

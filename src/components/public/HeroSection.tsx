@@ -90,7 +90,7 @@ export function HeroSection({
 
                 {hasCv && (
                   <a
-                    href={isStaticMode ? `${import.meta.env.BASE_URL}CV-Rizki-Ramdani.pdf` : `/api/cv?lang=${lang}`}
+                    href={isStaticMode ? `${import.meta.env.BASE_URL}CV%20-%20Rizki%20Ramdani.pdf` : `/api/cv?lang=${lang}`}
                     download
                     className="inline-flex min-h-[46px] shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] border border-[var(--border-strong)] px-5 py-3 text-xs font-semibold tracking-wider uppercase text-[var(--text)] transition-colors duration-150 hover:border-[#FFD400]"
                   >
