@@ -2,6 +2,7 @@ import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { useI18n } from '../../lib/i18n';
+import { isStaticMode } from '../../lib/api';
 import { useTheme } from '../../lib/theme';
 import type { SectionConfig, SectionId } from '../../types/portfolio';
 import { ExportMenu } from './ExportMenu';
@@ -156,7 +157,7 @@ export function Navbar({
             </a>
           ) : hasCv ? (
             <a
-              href={`/api/cv?lang=${lang}`}
+              href={isStaticMode ? `${import.meta.env.BASE_URL}CV-Rizki-Ramdani.pdf` : `/api/cv?lang=${lang}`}
               download
               className="hidden h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] bg-[#FFD400] px-4 text-xs font-semibold tracking-wider uppercase text-[#0A0A0A] transition-opacity duration-150 hover:opacity-90 md:inline-flex"
             >
@@ -221,7 +222,7 @@ export function Navbar({
             <ExportMenu compact onToast={onToast} />
             {hasCv && (
               <a
-                href={`/api/cv?lang=${lang}`}
+                href={isStaticMode ? `${import.meta.env.BASE_URL}CV-Rizki-Ramdani.pdf` : `/api/cv?lang=${lang}`}
                 download
                 onClick={() => setMenuOpen(false)}
                 className="inline-flex h-10 items-center gap-1.5 rounded-[2px] border border-[var(--border-strong)] px-3 text-[11px] font-semibold tracking-wider uppercase text-[var(--text)] transition-colors hover:border-[#FFD400]"

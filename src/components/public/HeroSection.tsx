@@ -1,5 +1,6 @@
 import { ArrowDownRight, Download } from 'lucide-react';
 import { useI18n } from '../../lib/i18n';
+import { isStaticMode } from '../../lib/api';
 import type { CvFilesMap, Profile } from '../../types/portfolio';
 import { SafeImage } from '../SafeImage';
 import { ExportMenu } from './ExportMenu';
@@ -89,7 +90,7 @@ export function HeroSection({
 
                 {hasCv && (
                   <a
-                    href={`/api/cv?lang=${lang}`}
+                    href={isStaticMode ? `${import.meta.env.BASE_URL}CV-Rizki-Ramdani.pdf` : `/api/cv?lang=${lang}`}
                     download
                     className="inline-flex min-h-[46px] shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] border border-[var(--border-strong)] px-5 py-3 text-xs font-semibold tracking-wider uppercase text-[var(--text)] transition-colors duration-150 hover:border-[#FFD400]"
                   >
