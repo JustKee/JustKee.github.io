@@ -50,23 +50,29 @@ export function PortfolioRenderer({ data, isPreview = false }: PortfolioRenderer
 
     if (elements.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id as SectionId);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.25, 0.5],
+    // Scroll-spy by position, not intersection ratio: tall sections
+    // (experience, projects) never reach a meaningful ratio inside a
+    // narrow observer band, so the indicator used to skip them.
+    const updateActive = () => {
+      const probe = window.scrollY + window.innerHeight * 0.35;
+      let current = elements[0];
+      for (const el of elements) {
+        if (el.offsetTop <= probe) current = el;
       }
-    );
+      // At the very bottom the last section wins even if it is short.
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+        current = elements[elements.length - 1];
+      }
+      setActiveSection(current.id as SectionId);
+    };
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive);
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
   }, [visibleSections, isPreview]);
 
   const cvFiles = data.cv_files ?? { en: null, id: null };
